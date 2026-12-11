@@ -1,0 +1,9 @@
+<h1>Treasure Game</h1>
+{% if players %}
+  {% for p in players %}<p>Player {{ p.name }} Score {{ p.score }}</p>{% endfor %}
+  <p><a href="{% url 'display' 1 %}">Play as Player 1</a> |
+     <a href="{% url 'display' 2 %}">Play as Player 2</a></p>
+{% else %}
+  <p>No game yet.</p>
+{% endif %}
+<p><a href="{% url 'create' %}">Create a new game</a></p>

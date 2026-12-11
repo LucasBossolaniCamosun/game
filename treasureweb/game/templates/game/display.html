@@ -1,0 +1,17 @@
+<meta http-equiv="refresh" content="3;url={% url 'display' player_id %}">
+<pre style="font-size: 1.4em">
+{% for row in rows %}{{ row }}
+{% endfor %}</pre>
+{% for p in players %}<p>Player {{ p.name }} Score {{ p.score }}</p>{% endfor %}
+{% if msg %}<p><b>{{ msg }}</b></p>{% endif %}
+
+<form method="post" action="{% url 'move' player_id %}">
+  {% csrf_token %}
+  <div><button name="direction" value="U">&uarr;</button></div>
+  <div>
+    <button name="direction" value="L">&larr;</button>
+    {{ player_id }}
+    <button name="direction" value="R">&rarr;</button>
+  </div>
+  <div><button name="direction" value="D">&darr;</button></div>
+</form>
