@@ -40,4 +40,4 @@ jobs:
     - name: Test Django app
       run: |
         cd treasureweb
-        python manage.py testgame 
+        pipenv run python manage.py test game  
