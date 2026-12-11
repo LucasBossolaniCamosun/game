@@ -23,9 +23,13 @@ class Board:
         
         self.place_barriers()
         self.place_treasures()
+    @property
+    def player(self):
+        if 1 not in self.players:
+            self.add_player(1)
+        return self.players[1]
 
     def add_player(self, player_id):
-        """Spawns a new player on a free tile."""
         while True:
             r = randint(0, self.size - 1)
             c = randint(0, self.size - 1)
@@ -58,7 +62,7 @@ class Board:
                 self.board[r][c].contents = '$'
                 placed += 1
                 
-    def move(self, player_id, direction):
+    def move(self, direction, player_id=1):
         if direction not in ['U', 'D', 'L', 'R']:
             raise ValueError("Invalid direction.")
         
@@ -91,9 +95,10 @@ class Board:
 
     def __str__(self):
         output = ""
-        for pid, p in self.players.items():
-            output += f"Player {pid} Score: {p.get_score()} | "
-        output += "\n"
+        if 1 in self.players:
+            output += f"Player Score: {self.players[1].get_score()}\n"
+        if 2 in self.players:
+            output += f"Player 2 Score: {self.players[2].get_score()}\n"
 
         for r in range(self.size):
             row_list = []
