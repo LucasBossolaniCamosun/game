@@ -5,6 +5,9 @@ name = "pypi"
 
 [packages]
 django = "*"
+daphne = "*"
+whitenoise = "*"
+flake8 = "*"
 
 [dev-packages]
 
